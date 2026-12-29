@@ -32,8 +32,9 @@
 - Visual browser smoke test caught **`.input-field` unlayered CSS padding overriding Tailwind `pl-9 pr-9`** on search inputs (causing magnifying glass icon to overlap placeholder text). Fixed by wrapping `.input-field` in `@layer components`.
 - Visual browser smoke test caught **Admin Dashboard KPI card icon overflow** on a 6-column grid at 1280×800. Fixed by making `StatCard` overflow-safe (`min-w-0 overflow-hidden truncate`) and changing `AdminDashboardPage` to a roomy 3×2 responsive grid (`sm:grid-cols-3`) and `StatisticsPage` to `sm:grid-cols-3 xl:grid-cols-6`.
 
+- [x] Added opt-in idempotent `AUTO_SEED_DEMO=true` bootstrap hook in `backend/src/server.js` (zero hardcoded passwords; seeds demo data only when DB has 0 teams, and creates an admin account only if `ADMIN_EMAIL` + `ADMIN_PASSWORD` env vars are explicitly configured).
+- [x] Verified Render live deployment (`https://footballhub-api-a3lq.onrender.com`) connected to MongoDB Atlas `Cluster0` (AWS Mumbai `ap-south-1`).
+
 ## External Configuration Still Required
-- `MONGODB_URI`: MongoDB Atlas connection string (required for persistent production/local database).
-- `JWT_SECRET`: Strong random secret string for signing JWTs.
-- `ADMIN_EMAIL` / `ADMIN_PASSWORD`: Used once by `npm run seed` to create the initial admin account (no hardcoded password in source code).
-- Vercel (frontend) & Render (backend) project connection for live cloud deployment.
+- Grant Vercel GitHub App access to `ABESJaved/FSD-SEM3` (requires signing in to GitHub inside the popup opened by Vercel).
+- Optionally set `ADMIN_EMAIL` / `ADMIN_PASSWORD` in Render Environment variables to bootstrap an admin account without ever exposing passwords in chat or GitHub.
