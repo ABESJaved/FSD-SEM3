@@ -1,11 +1,16 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_URL
-  ? import.meta.env.VITE_API_URL.replace(/\/$/, '')
-  : '/api';
+function normalizeApiBaseUrl(rawUrl) {
+  if (!rawUrl || !rawUrl.trim()) return '/api';
+  const cleaned = rawUrl.trim().replace(/\/+$/, '');
+  return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+}
+
+const baseURL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 
 export const api = axios.create({
   baseURL,
+  timeout: 15000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -14,9 +19,21 @@ export const api = axios.create({
 
 export function getApiErrorMessage(err, fallback = 'Something went wrong. Please try again.') {
   if (err?.response?.data?.message) return err.response.data.message;
-  if (err?.message === 'Network Error') {
-    return 'Cannot connect to the FootballHub server. Please make sure the backend API is running.';
+
+  const status = err?.response?.status;
+  if (
+    !err?.response ||
+    err?.code === 'ERR_NETWORK' ||
+    err?.code === 'ECONNABORTED' ||
+    err?.message === 'Network Error' ||
+    status === 502 ||
+    status === 503 ||
+    status === 504 ||
+    (status === 500 && !err?.response?.data?.message)
+  ) {
+    return 'Cannot connect to the FootballHub server. Please make sure the backend API is running and MongoDB is connected.';
   }
+
   return err?.message || fallback;
 }
 
@@ -24,7 +41,7 @@ export function resolveAssetUrl(url) {
   if (!url) return '';
   if (/^https?:\/\//i.test(url) || url.startsWith('data:')) return url;
   const apiBase = import.meta.env.VITE_API_URL
-    ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '')
+    ? import.meta.env.VITE_API_URL.trim().replace(/\/+$/, '').replace(/\/api$/, '')
     : '';
   return `${apiBase}${url.startsWith('/') ? '' : '/'}${url}`;
 }

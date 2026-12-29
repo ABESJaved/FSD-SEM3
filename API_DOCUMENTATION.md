@@ -10,13 +10,16 @@ Authentication uses an HTTP-only cookie (`fh_token`) set on login/register. For 
 ## Health Check
 
 ### `GET /api/health`
-Public. Verifies API availability.
+Public. Verifies API availability and live MongoDB connection state. Returns HTTP `200` when connected or `503` when degraded/disconnected.
 ```json
 {
   "success": true,
   "service": "FootballHub API",
   "status": "ok",
-  "timestamp": "2026-12-29T05:50:00.000Z"
+  "database": "connected",
+  "uptimeSeconds": 42,
+  "environment": "development",
+  "timestamp": "2026-12-29T06:12:00.000Z"
 }
 ```
 

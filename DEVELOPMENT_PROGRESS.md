@@ -19,6 +19,12 @@
 - [x] Re-verified both UI fixes after rebuild (`/admin` KPI cards, `/statistics` KPI cards, `/teams` search input).
 - [x] Created `README.md`, `PROJECT_REQUIREMENTS.md`, `API_DOCUMENTATION.md`, `render.yaml`, `frontend/vercel.json`, `.gitignore`, and `.env.example` files.
 
+- [x] Added root-level `npm run dev` launcher (`scripts/dev.mjs`) for starting both backend (`backend/`) and frontend (`frontend/`) together on Windows PowerShell.
+- [x] Enhanced `/api/health` to report live MongoDB connection status (`200` connected / `503` degraded), uptime, and environment.
+- [x] Hardened Vite proxy (`127.0.0.1:5000`), dev CORS (`localhost` & `127.0.0.1`, returning `403` for disallowed origins), Axios base URL normalization + timeout/502-504 error detection, `server.js` missing-`.env` startup diagnostics, `upload.js` safe directory init, and `MatchFormPage` tournament team syncing.
+- [x] Re-verified frontend production build (`vite build`: 0 errors) and backend API integration tests (`10/10` passed including live DB health check).
+- [x] Removed stray empty root `package-lock.json` created by running `npm install` at root.
+
 ## Errors Found & Fixes Applied
 - Parent folder `OneDrive/Desktop` had an unrelated `.git` repo (`CSE19.git`). Fixed by initializing a standalone `.git` repository inside `Football Hub Project Sem-3`.
 - Local `mongod` binary is not installed on this machine; verified backend API cleanly using `mongodb-memory-server` in `backend/tests/api.test.js`.

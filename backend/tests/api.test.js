@@ -68,11 +68,12 @@ describe('FootballHub REST API Integration Tests', () => {
     if (mongoServer) await mongoServer.stop();
   });
 
-  it('health endpoint returns ok', async () => {
+  it('health endpoint returns ok with connected database status', async () => {
     const res = await api('/api/health');
     assert.equal(res.status, 200);
     assert.equal(res.data.success, true);
     assert.equal(res.data.service, 'FootballHub API');
+    assert.equal(res.data.database, 'connected');
   });
 
   it('registers a visitor account and ignores forged ADMIN role', async () => {

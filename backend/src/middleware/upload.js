@@ -5,8 +5,12 @@ import crypto from 'crypto';
 import { env } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 
-if (!fs.existsSync(env.uploadsDir)) {
-  fs.mkdirSync(env.uploadsDir, { recursive: true });
+try {
+  if (!fs.existsSync(env.uploadsDir)) {
+    fs.mkdirSync(env.uploadsDir, { recursive: true });
+  }
+} catch (err) {
+  console.warn(`Warning: could not initialize uploads directory (${env.uploadsDir}): ${err.message}`);
 }
 
 const ALLOWED_MIME_TYPES = new Set([

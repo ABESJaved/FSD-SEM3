@@ -138,19 +138,30 @@ This idempotently creates:
 
 To reset sample domain data before re-seeding:
 ```bash
-npm --prefix backend run seed -- --reset
+npm run seed:reset
 ```
 
-### 4. Run Backend & Frontend
-In terminal 1 (API on `http://localhost:5000`):
-```bash
+### 4. Run Backend & Frontend Together (Recommended on Windows PowerShell)
+From the project root, start both servers with a single command:
+```powershell
+npm run dev
+```
+This launches:
+- **Backend API:** `http://localhost:5000`
+- **Health Check:** `http://localhost:5000/api/health` (verifies Express + live MongoDB state)
+- **Frontend Web:** `http://localhost:5173` (proxies `/api` and `/uploads` to `http://127.0.0.1:5000`)
+
+Or run them separately in two terminals:
+```powershell
 npm run dev:backend
-```
-
-In terminal 2 (Web App on `http://localhost:5173`):
-```bash
 npm run dev:frontend
 ```
+
+> **Troubleshooting "Cannot connect to the FootballHub server":**
+> 1. Confirm `backend/.env` exists (copy from `backend/.env.example`) and contains a valid `MONGODB_URI` and `JWT_SECRET`.
+> 2. Open `http://localhost:5000/api/health` — it must return `"status": "ok"` and `"database": "connected"`.
+> 3. If using MongoDB Atlas, verify your IP address is allowed in **Network Access**.
+> 4. If running the Vite frontend alone (`npm run dev:frontend`), the backend API must also be running on port `5000`. Use `npm run dev` from the project root to start both together.
 
 ### 5. Run Automated Backend Tests
 The backend integration suite spins up an isolated in-memory MongoDB instance via `mongodb-memory-server` and verifies auth, RBAC, CRUD, validation, automatic standings math, tie-breakers, knockout brackets, and statistics:

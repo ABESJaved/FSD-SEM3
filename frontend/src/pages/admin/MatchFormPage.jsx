@@ -89,6 +89,22 @@ export function MatchFormPage() {
     return allTeams;
   }, [tournaments, allTeams, form.tournament]);
 
+  const handleTournamentChange = (newTournamentId) => {
+    const selected = tournaments.find((item) => item._id === newTournamentId);
+    const pool = selected?.participatingTeams?.length > 0 ? selected.participatingTeams : allTeams;
+    setForm((prev) => ({
+      ...prev,
+      tournament: newTournamentId,
+      homeTeam: pool[0]?._id || '',
+      awayTeam: pool[1]?._id || '',
+      round: isEdit
+        ? prev.round
+        : selected?.format === 'Knockout'
+        ? 'Quarter-Final'
+        : 'Matchday 1',
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -164,7 +180,7 @@ export function MatchFormPage() {
               <label className="mb-1.5 block text-sm font-medium text-slate-300">Tournament *</label>
               <select
                 value={form.tournament}
-                onChange={(e) => setForm({ ...form, tournament: e.target.value })}
+                onChange={(e) => handleTournamentChange(e.target.value)}
                 className="input-field"
                 required
               >

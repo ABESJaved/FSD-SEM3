@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
+import mongoose from 'mongoose';
 import { env } from './config/env.js';
 import { apiRateLimiter } from './middleware/rateLimiter.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
@@ -33,10 +34,15 @@ export function createApp() {
       origin(origin, callback) {
         if (!origin) return callback(null, true);
         const normalized = origin.replace(/\/$/, '');
-        if (env.clientUrls.includes(normalized) || (!env.isProd && /^http:\/\/localhost:\d+$/.test(normalized))) {
+        if (
+          env.clientUrls.includes(normalized) ||
+          (!env.isProd && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(normalized))
+        ) {
           return callback(null, true);
         }
-        return callback(new Error(`Origin ${origin} is not allowed by CORS`));
+        const err = new Error(`Origin ${origin} is not allowed by CORS`);
+        err.statusCode = 403;
+        return callback(err);
       },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -55,12 +61,22 @@ export function createApp() {
   // Static uploaded images
   app.use('/uploads', express.static(env.uploadsDir));
 
-  // Health check
+  // Health check (includes live MongoDB state)
   app.get('/api/health', (_req, res) => {
-    res.status(200).json({
-      success: true,
+    const dbReady = mongoose.connection.readyState === 1;
+    const dbStates = {
+      0: 'disconnected',
+      1: 'connected',
+      2: 'connecting',
+      3: 'disconnecting',
+    };
+    res.status(dbReady ? 200 : 503).json({
+      success: dbReady,
       service: 'FootballHub API',
-      status: 'ok',
+      status: dbReady ? 'ok' : 'degraded',
+      database: dbStates[mongoose.connection.readyState] || 'unknown',
+      uptimeSeconds: Math.round(process.uptime()),
+      environment: env.nodeEnv,
       timestamp: new Date().toISOString(),
     });
   });
