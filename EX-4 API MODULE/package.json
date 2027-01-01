@@ -1,0 +1,19 @@
+{
+  "name": "api-module",
+  "version": "1.0.0",
+  "description": "",
+  "main": "SERVER.JS",
+  "scripts": {
+    "start": "node SERVER.JS",
+    "start:student": "node SERVER2.JS"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.10.3"
+  }
+}
