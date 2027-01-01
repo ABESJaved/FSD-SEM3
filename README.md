@@ -195,7 +195,7 @@ npm run build
 4. `frontend/vercel.json` is already configured for SPA route rewrites (including `/dashboard`, `/tournaments/:id`, `/teams/:id`, `/players/:id`, and `/admin/*`).
 
 ### Live Links
-- **Frontend (Vercel):** _Pending Vercel import (`ABESJaved/FSD-SEM3`, Root Directory: `frontend`)_
+- **Frontend (Vercel):** https://footballhub-seven.vercel.app
 - **Backend (Render):** https://footballhub-api-a3lq.onrender.com
 - **API Health Check:** https://footballhub-api-a3lq.onrender.com/api/health
 - **Database:** MongoDB Atlas (`Cluster0`, AWS Mumbai `ap-south-1`, seeded with 2 tournaments, 8 teams, 48 players, 24 matches)

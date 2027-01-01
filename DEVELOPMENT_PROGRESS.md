@@ -39,6 +39,9 @@
 - [x] Left all unrelated `Assignment *` and `EX-*` folders completely untouched.
 - [x] Re-verified backend tests (`10/10 PASS`) and production Vite build with `VITE_API_URL=https://footballhub-api-a3lq.onrender.com/api` (0 errors, bundle embeds live API URL).
 
+- [x] Deployed frontend to Vercel (`https://footballhub-seven.vercel.app`) via CLI (`javed4/footballhub`), connected to `ABESJaved/FSD-SEM3`, and persisted `VITE_API_URL=https://footballhub-api-a3lq.onrender.com/api` in Vercel Production env.
+- [x] Verified Vercel returns HTTP `200` on `/` and SPA route `/points-table`.
+- [x] Allowlisted exact production origin `https://footballhub-seven.vercel.app` alongside `CLIENT_URL` in `backend/src/config/env.js` so Render CORS works seamlessly.
+
 ## External Configuration Still Required
-- Grant Vercel GitHub App access to `ABESJaved/FSD-SEM3` (requires signing in to GitHub inside the popup opened by Vercel).
-- Optionally set `ADMIN_EMAIL` / `ADMIN_PASSWORD` in Render Environment variables to bootstrap an admin account without ever exposing passwords in chat or GitHub.
+- Optionally set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in Render Environment variables to bootstrap an admin login without ever exposing passwords in chat or GitHub.

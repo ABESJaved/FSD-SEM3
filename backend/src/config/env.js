@@ -7,12 +7,17 @@ const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const DEFAULT_PROD_ORIGINS = ['https://footballhub-seven.vercel.app'];
+
 const parseOrigins = (value) => {
-  if (!value) return ['http://localhost:5173'];
-  return value
+  const fromEnv = (value || '')
     .split(',')
     .map((origin) => origin.trim().replace(/\/$/, ''))
     .filter(Boolean);
+  if (fromEnv.length === 0) {
+    return ['http://localhost:5173', ...DEFAULT_PROD_ORIGINS];
+  }
+  return [...new Set([...fromEnv, ...DEFAULT_PROD_ORIGINS])];
 };
 
 export const env = {
