@@ -79,10 +79,14 @@ export function Navbar() {
                   </Button>
                 </Link>
               )}
-              <div className="flex items-center gap-2 rounded-lg border border-[#22303c] bg-[#141e27] px-3 py-1.5 text-xs text-slate-300">
+              <Link
+                to="/dashboard"
+                className="flex items-center gap-2 rounded-lg border border-[#22303c] bg-[#141e27] px-3 py-1.5 text-xs text-slate-300 transition hover:border-[#16A34A]/50 hover:text-white"
+                title="Open your dashboard"
+              >
                 <UserIcon className="h-3.5 w-3.5 text-emerald-400" />
                 <span className="max-w-[120px] truncate font-medium text-white">{user?.name}</span>
-              </div>
+              </Link>
               <Button variant="ghost" size="sm" onClick={handleLogout} title="Log out">
                 <LogOut className="h-4 w-4" />
               </Button>
@@ -148,6 +152,12 @@ export function Navbar() {
                 <p className="px-2 text-xs text-slate-400">
                   Signed in as <span className="font-semibold text-white">{user?.name}</span> ({user?.role})
                 </p>
+                <Link to="/dashboard" onClick={() => setMobileOpen(false)}>
+                  <Button variant="secondary" className="w-full">
+                    <UserIcon className="h-4 w-4" />
+                    My Dashboard
+                  </Button>
+                </Link>
                 {isAdmin && (
                   <Link to="/admin" onClick={() => setMobileOpen(false)}>
                     <Button variant="primary" className="w-full">

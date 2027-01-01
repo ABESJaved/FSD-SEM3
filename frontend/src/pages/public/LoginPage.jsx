@@ -30,7 +30,7 @@ export function LoginPage() {
     try {
       const user = await login(email.trim(), password);
       toast.success(`Welcome back, ${user.name}!`);
-      const redirectTo = location.state?.from || (user.role === 'ADMIN' ? '/admin' : '/');
+      const redirectTo = location.state?.from || (user.role === 'ADMIN' ? '/admin' : '/dashboard');
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(getApiErrorMessage(err, 'Invalid email or password.'));

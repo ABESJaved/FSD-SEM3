@@ -40,7 +40,7 @@ export function RegisterPage() {
     try {
       await register(name.trim(), email.trim(), password);
       toast.success('Account created! Welcome to FootballHub.');
-      navigate('/', { replace: true });
+      navigate('/dashboard', { replace: true });
     } catch (err) {
       setError(getApiErrorMessage(err, 'Registration failed.'));
     } finally {

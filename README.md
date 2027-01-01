@@ -191,12 +191,14 @@ npm run build
 ### Frontend (Vercel)
 1. Import the repository on [Vercel](https://vercel.com) with Root Directory `frontend`.
 2. Framework preset: **Vite** (`npm run build`, output `dist`).
-3. Add environment variable: `VITE_API_URL=https://<your-render-service>.onrender.com/api`.
-4. `frontend/vercel.json` is already configured for SPA route rewrites.
+3. Add environment variable: `VITE_API_URL=https://footballhub-api-a3lq.onrender.com/api`.
+4. `frontend/vercel.json` is already configured for SPA route rewrites (including `/dashboard`, `/tournaments/:id`, `/teams/:id`, `/players/:id`, and `/admin/*`).
 
 ### Live Links
-- **Frontend (Vercel):** _Not yet deployed — add URL after connecting Vercel_
-- **Backend (Render):** _Not yet deployed — add URL after connecting Render_
+- **Frontend (Vercel):** _Pending Vercel import (`ABESJaved/FSD-SEM3`, Root Directory: `frontend`)_
+- **Backend (Render):** https://footballhub-api-a3lq.onrender.com
+- **API Health Check:** https://footballhub-api-a3lq.onrender.com/api/health
+- **Database:** MongoDB Atlas (`Cluster0`, AWS Mumbai `ap-south-1`, seeded with 2 tournaments, 8 teams, 48 players, 24 matches)
 - **Repository:** https://github.com/ABESJaved/FSD-SEM3
 
 ---

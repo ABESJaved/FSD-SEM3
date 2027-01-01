@@ -33,7 +33,11 @@
 - Visual browser smoke test caught **Admin Dashboard KPI card icon overflow** on a 6-column grid at 1280×800. Fixed by making `StatCard` overflow-safe (`min-w-0 overflow-hidden truncate`) and changing `AdminDashboardPage` to a roomy 3×2 responsive grid (`sm:grid-cols-3`) and `StatisticsPage` to `sm:grid-cols-3 xl:grid-cols-6`.
 
 - [x] Added opt-in idempotent `AUTO_SEED_DEMO=true` bootstrap hook in `backend/src/server.js` (zero hardcoded passwords; seeds demo data only when DB has 0 teams, and creates an admin account only if `ADMIN_EMAIL` + `ADMIN_PASSWORD` env vars are explicitly configured).
-- [x] Verified Render live deployment (`https://footballhub-api-a3lq.onrender.com`) connected to MongoDB Atlas `Cluster0` (AWS Mumbai `ap-south-1`).
+- [x] Verified Render live deployment (`https://footballhub-api-a3lq.onrender.com`) connected to MongoDB Atlas `Cluster0` (AWS Mumbai `ap-south-1`) with seeded data (2 tournaments, 8 teams, 48 players, 24 matches, 49 goals).
+- [x] Added protected **User Dashboard** (`/dashboard`) for logged-in visitors & admins with live KPI overview, upcoming/recent matches, and profile/password editor (`PUT /api/auth/profile`); updated `Navbar`, `LoginPage`, and `RegisterPage` redirects.
+- [x] Increased Axios timeout from `15s` to `45s` in `frontend/src/api/client.js` with clear wake-up messaging to handle Render free-tier cold starts (`~23s` observed).
+- [x] Left all unrelated `Assignment *` and `EX-*` folders completely untouched.
+- [x] Re-verified backend tests (`10/10 PASS`) and production Vite build with `VITE_API_URL=https://footballhub-api-a3lq.onrender.com/api` (0 errors, bundle embeds live API URL).
 
 ## External Configuration Still Required
 - Grant Vercel GitHub App access to `ABESJaved/FSD-SEM3` (requires signing in to GitHub inside the popup opened by Vercel).

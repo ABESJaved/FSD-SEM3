@@ -10,7 +10,8 @@ const baseURL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 
 export const api = axios.create({
   baseURL,
-  timeout: 15000,
+  // Render free tier can take 20-45s to wake from idle sleep on the first request
+  timeout: 45000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -21,10 +22,12 @@ export function getApiErrorMessage(err, fallback = 'Something went wrong. Please
   if (err?.response?.data?.message) return err.response.data.message;
 
   const status = err?.response?.status;
+  if (err?.code === 'ECONNABORTED') {
+    return 'The FootballHub server is taking longer than expected to respond (it may be waking up from sleep). Please try again in a few seconds.';
+  }
   if (
     !err?.response ||
     err?.code === 'ERR_NETWORK' ||
-    err?.code === 'ECONNABORTED' ||
     err?.message === 'Network Error' ||
     status === 502 ||
     status === 503 ||

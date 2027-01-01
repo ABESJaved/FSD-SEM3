@@ -19,6 +19,7 @@ import { PointsTablePage } from './pages/public/PointsTablePage';
 import { StatisticsPage } from './pages/public/StatisticsPage';
 import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
+import { UserDashboardPage } from './pages/public/UserDashboardPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 
 // Admin Pages
@@ -55,6 +56,14 @@ export default function App() {
               <Route path="/statistics" element={<StatisticsPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <UserDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
 
